@@ -520,6 +520,16 @@ test("first-admin setup, sign-in, protected API access and sign-out work end to 
       body: JSON.stringify({ email: "courtroom@example.test", password: "station-account-password" })
     });
     const courtroomCookie = courtroomLogin.headers.get("set-cookie").split(";")[0];
+    const blockedCourtroomScan = await fetch(`${baseUrl}/api/files/${fileRecord.file_id}/scans`, {
+      method: "POST",
+      headers: { Cookie: courtroomCookie }
+    });
+    assert.equal(blockedCourtroomScan.status, 409);
+    const clerkScan = await fetch(`${baseUrl}/api/files/${fileRecord.file_id}/scans`, {
+      method: "POST",
+      headers: { Cookie: staffCookie }
+    });
+    assert.equal(clerkScan.status, 201);
     const courtroomScan = await fetch(`${baseUrl}/api/files/${fileRecord.file_id}/scans`, {
       method: "POST",
       headers: { Cookie: courtroomCookie }
@@ -530,7 +540,7 @@ test("first-admin setup, sign-in, protected API access and sign-out work end to 
     assert.equal(courtroomFile.location, "Courtroom");
     assert.equal(courtroomFile.officer, "Vishal");
     assert.equal(courtroomFile.lastScan.station, "Courtroom");
-    assert.equal(courtroomFile.lastScan.holder, "Mahi Shree");
+    assert.equal(courtroomFile.lastScan.holder, "Meghraj");
     const missedStationAlerts = await fetch(`${baseUrl}/api/notifications`, { headers: { Cookie: recordRoomCookie } });
     assert.equal(missedStationAlerts.status, 200);
     const alerts = await missedStationAlerts.json();
