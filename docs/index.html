@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d7a">
+<meta name="description" content="NyayArchive Demo — fictional court file tracking prototype by Vishal Dodiya. Demo with sample data only.">
+<title>NyayArchive Demo — Court File Tracking</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="NyayArchive demo">
+    <span class="brand-mark" aria-hidden="true">⚖️</span>
+    <span><strong>NyayArchive <em>Demo</em></strong><small>FILE TRACKING SYSTEM</small></span>
+  </a>
+  <div class="topbar-right">
+    <span class="demo-pill"><span></span> Demo — sample data</span>
+    <button class="notification-button" id="alertsBtn" type="button">Alerts <span id="alertBadge" hidden>0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <div>
+      <span class="welcome-kicker">RECORDS AT A GLANCE</span>
+      <h1>A clearer view of every file.</h1>
+      <p>Follow case files from the Record Room to the Judge's Office. This is a demo with fictional sample data — not connected to any real court system.</p>
+    </div>
+    <div class="welcome-art" aria-hidden="true"><span class="art-ring"></span><span class="art-file">▤</span></div>
+  </section>
+
+  <section class="route" aria-label="File route">
+    <div class="route-step"><b>1 · Record Room</b><small>Mahi Shree</small></div><span class="route-arrow">→</span>
+    <div class="route-step"><b>2 · Clerk</b><small>Meghraj</small></div><span class="route-arrow">→</span>
+    <div class="route-step"><b>3 · Courtroom</b><small>Vishal</small></div><span class="route-arrow">→</span>
+    <div class="route-step"><b>4 · Judge's Office</b><small>Sumera</small></div><span class="route-arrow">→</span>
+    <div class="route-step"><b>Record Room</b><small>cycle repeats</small></div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">FIND A RECORD</p><h2>Search files</h2></div><span class="panel-icon">⌕</span></div>
+    <p class="panel-subtitle">Search by file ID, case number, type, location or holder. Try <b>NA-2026-001</b> or <b>Criminal</b>.</p>
+    <div class="search-control"><span aria-hidden="true">⌕</span><input id="searchBox" aria-label="Search files" placeholder="Search ID, case, type, location or holder"></div>
+    <div id="fileGrid" class="file-grid"></div>
+    <p id="searchCount" class="panel-subtitle"></p>
+  </section>
+
+  <section class="panel" id="detailPanel" hidden>
+    <div id="detail"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">LATEST UPDATES</p><h2>Recent activity</h2></div><span class="panel-icon">◷</span></div>
+    <div id="recent" class="timeline"></div>
+  </section>
+
+  <footer class="page-footer">
+    NyayArchive Demo · Demo — sample data · Built by Vishal Dodiya ·
+    <a href="https://github.com/vishal-dodiya-dev/NyayArchive-2.0" target="_blank" rel="noopener">GitHub repo</a>
+  </footer>
+</main>
+
+<div class="modal" id="alertsModal" aria-hidden="true">
+  <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="alertsTitle">
+    <div class="panel-heading"><h2 id="alertsTitle">Alerts</h2><button class="btn btn-outline" id="alertsClose" type="button">Close</button></div>
+    <div id="alertsList"></div>
+  </section>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
